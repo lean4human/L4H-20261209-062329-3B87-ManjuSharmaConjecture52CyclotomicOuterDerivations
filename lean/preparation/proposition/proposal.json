@@ -1,0 +1,124 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $p$ be any rational prime, $k\\in\\mathbb{N}$ with $k\\ne 1$, and $n=p^k\\ge 3$. Let $\\zeta$ be a primitive $n$th root of unity, $K=\\mathbb{Q}(\\zeta)$, $O=\\mathcal{O}_K=\\mathbb{Z}[\\zeta]$ its full ring of integers, and $N=p^{k-1}(p-1)$. Take distinct nonzero unital $\\mathbb{Z}$-algebra endomorphisms $\\sigma,\\tau\\colon O\\to O$ with $\\sigma(\\zeta)=\\zeta^u$ and $\\tau(\\zeta)=\\zeta^v$, where $1\\le u,v<n$, $u\\ne v$, and $\\gcd(u,n)=\\gcd(v,n)=1$.",
+      "id": "cyclotomic-domain",
+      "lean_fragment": "  ∀ (p k : ℕ), p.Prime → k ≠ 1 → 3 ≤ p ^ k →\n  ∀ (K : Type) [Field K] [NumberField K] [IsCyclotomicExtension {p ^ k} ℚ K]\n    [NeZero (p ^ k)] (ζ : K) (hζ : IsPrimitiveRoot ζ (p ^ k)),\n  let z := hζ.toInteger",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $p$ be any rational prime, $k\\in\\mathbb{N}$ with $k\\ne 1$, and $n=p^k\\ge 3$. Let $\\zeta$ be a primitive $n$th root of unity, $K=\\mathbb{Q}(\\zeta)$, $O=\\mathcal{O}_K=\\mathbb{Z}[\\zeta]$ its full ring of integers, and $N=p^{k-1}(p-1)$. Take distinct nonzero unital $\\mathbb{Z}$-algebra endomorphisms $\\sigma,\\tau\\colon O\\to O$ with $\\sigma(\\zeta)=\\zeta^u$ and $\\tau(\\zeta)=\\zeta^v$, where $1\\le u,v<n$, $u\\ne v$, and $\\gcd(u,n)=\\gcd(v,n)=1$.",
+      "id": "integral-power-basis",
+      "lean_fragment": "  ∀ (pb : PowerBasis ℤ (RingOfIntegers K)),\n    pb.gen = z → pb.dim = p ^ (k - 1) * (p - 1) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $p$ be any rational prime, $k\\in\\mathbb{N}$ with $k\\ne 1$, and $n=p^k\\ge 3$. Let $\\zeta$ be a primitive $n$th root of unity, $K=\\mathbb{Q}(\\zeta)$, $O=\\mathcal{O}_K=\\mathbb{Z}[\\zeta]$ its full ring of integers, and $N=p^{k-1}(p-1)$. Take distinct nonzero unital $\\mathbb{Z}$-algebra endomorphisms $\\sigma,\\tau\\colon O\\to O$ with $\\sigma(\\zeta)=\\zeta^u$ and $\\tau(\\zeta)=\\zeta^v$, where $1\\le u,v<n$, $u\\ne v$, and $\\gcd(u,n)=\\gcd(v,n)=1$.",
+      "id": "twist-pair",
+      "lean_fragment": "  ∀ (σ τ : RingOfIntegers K →ₐ[ℤ] RingOfIntegers K), σ ≠ τ →\n  ∀ (u v e m : ℕ),\n    0 < u → 0 < v → u < p ^ k → v < p ^ k →\n    Nat.Coprime u (p ^ k) → Nat.Coprime v (p ^ k) →\n    u ≠ v → σ z = z ^ u → τ z = z ^ v → 0 < m → ¬ p ∣ m →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Write $|v-u|=p^e m$ with $e\\in\\mathbb{N}$, $m\\in\\mathbb{Z}_{>0}$, and $p\\nmid m$. The source writes the positive factorization with $u<v$. Exchanging the twists preserves the spaces of derivations and inner derivations, and multiplies the adjugate by $(-1)^{N-1}$, which preserves integrality. The hypotheses come from Conjecture 4.3 and the setup in §4. The matrix $A$ is defined by multiplication, with its determinant left unrestricted.",
+      "id": "positive-factorization",
+      "lean_fragment": "    u ≠ v → σ z = z ^ u → τ z = z ^ v → 0 < m → ¬ p ∣ m →\n    (v = u + p ^ e * m ∨ u = v + p ^ e * m) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $\\mathrm{Der}_{\\sigma,\\tau}$ be the $\\mathbb{Z}$-module of all $\\mathbb{Z}$-linear maps $D\\colon O\\to O$ satisfying\n$$D(xy)=D(x)\\tau(y)+\\sigma(x)D(y)\\qquad(x,y\\in O).$$",
+      "id": "twisted-derivations",
+      "lean_fragment": "def manjuSharmaDerivations {O : Type*} [CommRing O] (σ τ : O →ₐ[ℤ] O) :\n    Submodule ℤ (O →ₗ[ℤ] O) where\n  carrier := {D | ∀ x y, D (x * y) = D x * τ y + σ x * D y}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $\\mathrm{Inn}_{\\sigma,\\tau}$ be its submodule of maps for which a single $\\gamma\\in O$ satisfies $D(x)=\\gamma\\tau(x)-\\sigma(x)\\gamma$ for all $x\\in O$. Write $[D]$ for the class of $D$ in $\\mathrm{Der}_{\\sigma,\\tau}/\\mathrm{Inn}_{\\sigma,\\tau}$.",
+      "id": "inner-derivations",
+      "lean_fragment": "def manjuSharmaInner {O : Type*} [CommRing O] (σ τ : O →ₐ[ℤ] O) :\n    Submodule ℤ (manjuSharmaDerivations σ τ) where\n  carrier := {D | ∃ γ : O, ∀ x : O, D.val x = γ * τ x - σ x * γ}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every choice satisfying the assumptions, let $A$ be the matrix of multiplication by $\\tau(\\zeta)-\\sigma(\\zeta)$ in the ordered integral basis $(1,\\zeta,\\ldots,\\zeta^{N-1})$, and for each $D\\in\\mathrm{Der}_{\\sigma,\\tau}$ let $C_D$ be the coordinate column of $D(\\zeta)$ in this basis. The conjecture asserts both of the following.",
+      "id": "multiplication-coordinates",
+      "lean_fragment": "  let A := Algebra.leftMulMatrix pb.basis (τ z - σ z)\n  (∀ D : manjuSharmaDerivations σ τ,\n    let C := fun i => pb.basis.repr (D.val z) i",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "1. For every $D\\in\\mathrm{Der}_{\\sigma,\\tau}$,\n   $$[D]\\ne 0\\quad\\Longleftrightarrow\\quad \\frac{1}{p^e}\\operatorname{Adj}(A)C_D\\notin\\mathbb{Z}^{N},$$\n   where $\\operatorname{Adj}(A)$ is the classical adjugate.",
+      "id": "outer-class-integrality",
+      "lean_fragment": "def manjuSharmaOuterClass {O : Type*} [CommRing O] (σ τ : O →ₐ[ℤ] O)\n    (D : manjuSharmaDerivations σ τ) :\n    manjuSharmaDerivations σ τ ⧸ manjuSharmaInner σ τ :=\n  (manjuSharmaInner σ τ).mkQ D\n\n/-- The integrality test with the printed denominator `p^e`. -/\ndef manjuSharmaPrintedIntegralTest {ι : Type*} [Fintype ι] [DecidableEq ι]\n    (p e : ℕ) (A : Matrix ι ι ℤ) (C : ι → ℤ) : Prop :=\n  ∃ X : ι → ℤ, ∀ i,\n    ((p : ℚ) ^ e)⁻¹ *\n      ((A.adjugate.map (Int.castRingHom ℚ)) *ᵥ (fun j => (C j : ℚ))) i = (X i : ℚ)\n\n/-- Manju–Sharma Conjecture 5.2, including both the criterion and strict inclusion. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (p k : ℕ), p.Prime → k ≠ 1 → 3 ≤ p ^ k →\n  ∀ (K : Type) [Field K] [NumberField K] [IsCyclotomicExtension {p ^ k} ℚ K]\n    [NeZero (p ^ k)] (ζ : K) (hζ : IsPrimitiveRoot ζ (p ^ k)),\n  let z := hζ.toInteger\n  ∀ (pb : PowerBasis ℤ (RingOfIntegers K)),\n    pb.gen = z → pb.dim = p ^ (k - 1) * (p - 1) →\n  ∀ (σ τ : RingOfIntegers K →ₐ[ℤ] RingOfIntegers K), σ ≠ τ →\n  ∀ (u v e m : ℕ),\n    0 < u → 0 < v → u < p ^ k → v < p ^ k →\n    Nat.Coprime u (p ^ k) → Nat.Coprime v (p ^ k) →\n    u ≠ v → σ z = z ^ u → τ z = z ^ v → 0 < m → ¬ p ∣ m →\n    (v = u + p ^ e * m ∨ u = v + p ^ e * m) →\n  let A := Algebra.leftMulMatrix pb.basis (τ z - σ z)\n  (∀ D : manjuSharmaDerivations σ τ,\n    let C := fun i => pb.basis.repr (D.val z) i\n    manjuSharmaOuterClass σ τ D ≠ 0 ↔ ¬ manjuSharmaPrintedIntegralTest p e A C) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "2. $\\mathrm{Inn}_{\\sigma,\\tau}\\subsetneq\\mathrm{Der}_{\\sigma,\\tau}$. Equivalently, for every such pair of twists there exists $D\\in\\mathrm{Der}_{\\sigma,\\tau}$ with $[D]\\ne 0$.",
+      "id": "strict-inclusion",
+      "lean_fragment": "    manjuSharmaInner σ τ < ⊤ ∧ ∃ D : manjuSharmaDerivations σ τ,\n      manjuSharmaOuterClass σ τ D ≠ 0",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-68342ee65b478d5ed55119ceae97f11815f138cc",
+  "reading": {
+    "en": {
+      "contribution": "The target fixes the full derivation quotient, the literal adjugate test and strict inclusion over the actual cyclotomic integer rings. The Lean refutation uses the fourth cyclotomic ring.",
+      "credit": "Praveen Manju and Rajendra Kumar Sharma pose both assertions in arXiv:2412.03507v2, §5.2, p. 30, dated 9 April 2026. TrureTuring supplies the formal refutation of their conjunction.",
+      "motivation": "The printed test aims to decide whether a twisted derivation has a nonzero outer class from its value on one primitive root. The accompanying existence assertion concerns every admissible pair of twists.",
+      "statement": "Let $\\mathrm{Der}_{\\sigma,\\tau}$ be the $\\mathbb{Z}$-module of all $\\mathbb{Z}$-linear maps $D\\colon O\\to O$ satisfying\n$$D(xy)=D(x)\\tau(y)+\\sigma(x)D(y)\\qquad(x,y\\in O).$$\nLet $\\mathrm{Inn}_{\\sigma,\\tau}$ be its submodule of maps for which a single $\\gamma\\in O$ satisfies $D(x)=\\gamma\\tau(x)-\\sigma(x)\\gamma$ for all $x\\in O$. Write $[D]$ for the class of $D$ in $\\mathrm{Der}_{\\sigma,\\tau}/\\mathrm{Inn}_{\\sigma,\\tau}$.\n\nFor every choice satisfying the assumptions, let $A$ be the matrix of multiplication by $\\tau(\\zeta)-\\sigma(\\zeta)$ in the ordered integral basis $(1,\\zeta,\\ldots,\\zeta^{N-1})$, and for each $D\\in\\mathrm{Der}_{\\sigma,\\tau}$ let $C_D$ be the coordinate column of $D(\\zeta)$ in this basis. The conjecture asserts both of the following.\n\n1. For every $D\\in\\mathrm{Der}_{\\sigma,\\tau}$,\n   $$[D]\\ne 0\\quad\\Longleftrightarrow\\quad \\frac{1}{p^e}\\operatorname{Adj}(A)C_D\\notin\\mathbb{Z}^{N},$$\n   where $\\operatorname{Adj}(A)$ is the classical adjugate.\n2. $\\mathrm{Inn}_{\\sigma,\\tau}\\subsetneq\\mathrm{Der}_{\\sigma,\\tau}$. Equivalently, for every such pair of twists there exists $D\\in\\mathrm{Der}_{\\sigma,\\tau}$ with $[D]\\ne 0$.\n\nDecide whether this conjunction holds.",
+      "title": "Manju–Sharma Conjecture 5.2 on nonzero outer twisted derivations of cyclotomic integers"
+    },
+    "zh": {
+      "contribution": "Lean 目标使用实际分圆整数环、全环扭 Leibniz 法则及内扭导子商模，保留印刷的伴随矩阵判据和严格包含。四次分圆整数环给出可编译的反例。",
+      "credit": "原题由 Praveen Manju 和 Rajendra Kumar Sharma 提出。定位为 2026 年 4 月 9 日的 arXiv:2412.03507v2 第 30 页第 5.2 节。TrureTuring 给出了该合取的形式化否证。",
+      "motivation": "原文尝试从扭导子在一个本原单位根处的取值判定外扭导子类是否非零，并断言每一对合格的扭曲自同态都存在非零类。",
+      "statement": "令 $\\mathrm{Der}_{\\sigma,\\tau}$ 为所有满足下式的 $\\mathbb{Z}$-线性映射 $D\\colon O\\to O$ 组成的 $\\mathbb{Z}$-模。\n$$D(xy)=D(x)\\tau(y)+\\sigma(x)D(y)\\qquad(x,y\\in O).$$\n令 $\\mathrm{Inn}_{\\sigma,\\tau}$ 为其中的内扭导子子模，即存在同一个 $\\gamma\\in O$ 使所有 $x\\in O$ 都满足 $D(x)=\\gamma\\tau(x)-\\sigma(x)\\gamma$ 的映射所组成的子模。记 $[D]$ 为 $D$ 在商模 $\\mathrm{Der}_{\\sigma,\\tau}/\\mathrm{Inn}_{\\sigma,\\tau}$ 中的类。\n\n对每组满足假设的数据，令 $A$ 为乘以 $\\tau(\\zeta)-\\sigma(\\zeta)$ 在有序整基 $(1,\\zeta,\\ldots,\\zeta^{N-1})$ 下的矩阵。对每个 $D\\in\\mathrm{Der}_{\\sigma,\\tau}$，令 $C_D$ 为 $D(\\zeta)$ 在同一基下的坐标列向量。猜想同时断言以下两点。\n\n1. 对任意 $D\\in\\mathrm{Der}_{\\sigma,\\tau}$，\n   $$[D]\\ne 0\\quad\\Longleftrightarrow\\quad \\frac{1}{p^e}\\operatorname{Adj}(A)C_D\\notin\\mathbb{Z}^{N},$$\n   其中 $\\operatorname{Adj}(A)$ 为经典伴随矩阵。\n2. $\\mathrm{Inn}_{\\sigma,\\tau}\\subsetneq\\mathrm{Der}_{\\sigma,\\tau}$。等价地，对每对满足假设的自同态，存在 $D\\in\\mathrm{Der}_{\\sigma,\\tau}$ 使得 $[D]\\ne 0$。\n\n判断这两个断言的合取是否成立。",
+      "title": "Manju–Sharma 关于分圆整数环上非零外扭导子的猜想 5.2"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-062329-3B87-ManjuSharmaConjecture52CyclotomicOuterDerivations",
+  "review_scope": {
+    "boundary_cases": "At k=0 the order would be one and fails the standing bound. The domain includes p=2 and k=2, hence n=4. It also permits e=0 when p does not divide the exponent difference, for instance p=3 with u=1 and v=2. Reversing a pair preserves the tested property.",
+    "correspondence": {
+      "conclusion": "For every admissible pair the source asserts an all-derivation biconditional between a nonzero quotient class and nonintegrality of Adj(A)C/p^e, together with strict inclusion of the inners.",
+      "correspondence": "The power basis is the basis of ordered powers of the given primitive root. Reversing the twists exchanges the orientation of the exponent difference, preserves both modules and changes the adjugate only by a sign.",
+      "definitions": "The ring is the full integer ring of a rational cyclotomic field. Derivations are integer-linear with the law on all elements. The inner multipliers are integral and the outer class is taken in the quotient.",
+      "hypotheses": "The prime-power order has natural exponent k≠1 and is at least three. The twists are distinct with unit exponents and the positive exponent difference factors as p^e m with p∤m.",
+      "reviewer": "site-review-JWpj7wddrzTh0KgfLia2HBoe1cWzQASVp1Yqnmcgz9g",
+      "scope": "The target expresses both assertions of Conjecture 5.2. Conjecture 4.3 concerns the determinant, Conjecture 4.4 adds two innerness sufficiency clauses, and Conjecture 5.1 concerns the family 2^r p with odd p.",
+      "source_statement": "Praveen Manju and Rajendra Kumar Sharma, Twisted Derivations in Algebraic Number Fields, arXiv:2412.03507v2 (9 April 2026), Conjecture 5.2 in §5.2, p. 30, with Definition 2.1 and Remark 2.6 on pp. 3–4, §4 on p. 12 and Conjecture 4.3 on p. 20."
+    },
+    "dependencies": "Mathlib supplies the integral cyclotomic power basis, quotient map, integer multiplication matrix and classical adjugate. The target imports only Mathlib. The fixed TrureTuring refutation is used separately in the solution.",
+    "domains": "The size and exponent parameters are natural, the field has base ℚ, the ring is its full ring of integers, the twists are ℤ-algebra endomorphisms, and the printed matrix expression is interpreted over ℚ with a coordinatewise ℤ witness.",
+    "nonvacuity": "The required integral power basis exists by the cyclotomic power basis theorem. The fourth cyclotomic field with identity and conjugation supplies p=k=2, u=1, v=3 and e=m=1, entirely within the quantified domain.",
+    "preparer": "site-publication-68342ee65b478d5ed55119ceae97f11815f138cc",
+    "reviewer": "site-review-JWpj7wddrzTh0KgfLia2HBoe1cWzQASVp1Yqnmcgz9g",
+    "source_sha256": "d6af8699d2f26cdec2643f6508b7965eab117354c0795455e556f58a45f87bcd",
+    "target_digest": "bd0d799085e58b9fbeb23ab17d674c2488236ee7933fc6a47bed520d65d65a51"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Praveen Manju",
+      "Rajendra Kumar Sharma"
+    ],
+    "locator": "§5.2, Conjecture 5.2, p. 30 of arXiv:2412.03507v2 (9 April 2026). See also Definition 2.1 and Remark 2.6 (pp. 3–4), the setup and multiplication matrix in §4 (p. 12), and the hypotheses of Conjecture 4.3 (p. 20).",
+    "path": "README.md",
+    "prior_credit": "Manju and Sharma proposed the two assertions as Conjecture 5.2. The TrureTuring project formalized a refutation of the full conjunction in D5.S3.Arith.TwistedDerivations.ManjuSharmaConjectureFiveTwo.result at commit 837f9c718ae0607cf45876459311ba4677717d22, using its Conjecture 4.4 counterexample on the fourth cyclotomic integer ring. That example violates the implication from a nonzero outer class to nonintegrality and supplies a nonzero class for the same pair. The universal strict inclusion remains a separate claim.",
+    "revision": "68342ee65b478d5ed55119ceae97f11815f138cc",
+    "sha256": "d6af8699d2f26cdec2643f6508b7965eab117354c0795455e556f58a45f87bcd"
+  },
+  "source_digest": "d6af8699d2f26cdec2643f6508b7965eab117354c0795455e556f58a45f87bcd",
+  "sources": {
+    "README.md": {
+      "sha256": "d6af8699d2f26cdec2643f6508b7965eab117354c0795455e556f58a45f87bcd"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.NumberTheory.NumberField.Cyclotomic.Basic\nimport Mathlib.LinearAlgebra.Matrix.Adjugate\nimport Mathlib.LinearAlgebra.Matrix.ToLin\nimport Mathlib.LinearAlgebra.Quotient.Basic\n\nopen NumberField Matrix\n\n/-- The integer module of maps satisfying the twisted Leibniz rule on the whole ring. -/\ndef manjuSharmaDerivations {O : Type*} [CommRing O] (σ τ : O →ₐ[ℤ] O) :\n    Submodule ℤ (O →ₗ[ℤ] O) where\n  carrier := {D | ∀ x y, D (x * y) = D x * τ y + σ x * D y}\n  zero_mem' := by simp\n  add_mem' := by\n    intro D E hD hE x y\n    simp only [LinearMap.add_apply, hD x y, hE x y]\n    ring\n  smul_mem' := by\n    intro a D hD x y\n    change a • D (x * y) = (a • D x) * τ y + σ x * (a • D y)\n    rw [hD x y]\n    simp only [zsmul_eq_mul]\n    ring\n\n/-- An inner derivation has one integral multiplier for all inputs. -/\ndef manjuSharmaInner {O : Type*} [CommRing O] (σ τ : O →ₐ[ℤ] O) :\n    Submodule ℤ (manjuSharmaDerivations σ τ) where\n  carrier := {D | ∃ γ : O, ∀ x : O, D.val x = γ * τ x - σ x * γ}\n  zero_mem' := by\n    refine ⟨0, ?_⟩\n    intro x\n    simp\n  add_mem' := by\n    rintro D E ⟨γ, hγ⟩ ⟨δ, hδ⟩\n    refine ⟨γ + δ, ?_⟩\n    intro x\n    change D.val x + E.val x = _\n    rw [hγ x, hδ x]\n    ring\n  smul_mem' := by\n    rintro a D ⟨γ, hγ⟩\n    refine ⟨a • γ, ?_⟩\n    intro x\n    change a • D.val x = _\n    rw [hγ x]\n    simp only [zsmul_eq_mul]\n    ring\n\n/-- The class of a derivation in the quotient by the inner submodule. -/\ndef manjuSharmaOuterClass {O : Type*} [CommRing O] (σ τ : O →ₐ[ℤ] O)\n    (D : manjuSharmaDerivations σ τ) :\n    manjuSharmaDerivations σ τ ⧸ manjuSharmaInner σ τ :=\n  (manjuSharmaInner σ τ).mkQ D\n\n/-- The integrality test with the printed denominator `p^e`. -/\ndef manjuSharmaPrintedIntegralTest {ι : Type*} [Fintype ι] [DecidableEq ι]\n    (p e : ℕ) (A : Matrix ι ι ℤ) (C : ι → ℤ) : Prop :=\n  ∃ X : ι → ℤ, ∀ i,\n    ((p : ℚ) ^ e)⁻¹ *\n      ((A.adjugate.map (Int.castRingHom ℚ)) *ᵥ (fun j => (C j : ℚ))) i = (X i : ℚ)\n\n/-- Manju–Sharma Conjecture 5.2, including both the criterion and strict inclusion. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (p k : ℕ), p.Prime → k ≠ 1 → 3 ≤ p ^ k →\n  ∀ (K : Type) [Field K] [NumberField K] [IsCyclotomicExtension {p ^ k} ℚ K]\n    [NeZero (p ^ k)] (ζ : K) (hζ : IsPrimitiveRoot ζ (p ^ k)),\n  let z := hζ.toInteger\n  ∀ (pb : PowerBasis ℤ (RingOfIntegers K)),\n    pb.gen = z → pb.dim = p ^ (k - 1) * (p - 1) →\n  ∀ (σ τ : RingOfIntegers K →ₐ[ℤ] RingOfIntegers K), σ ≠ τ →\n  ∀ (u v e m : ℕ),\n    0 < u → 0 < v → u < p ^ k → v < p ^ k →\n    Nat.Coprime u (p ^ k) → Nat.Coprime v (p ^ k) →\n    u ≠ v → σ z = z ^ u → τ z = z ^ v → 0 < m → ¬ p ∣ m →\n    (v = u + p ^ e * m ∨ u = v + p ^ e * m) →\n  let A := Algebra.leftMulMatrix pb.basis (τ z - σ z)\n  (∀ D : manjuSharmaDerivations σ τ,\n    let C := fun i => pb.basis.repr (D.val z) i\n    manjuSharmaOuterClass σ τ D ≠ 0 ↔ ¬ manjuSharmaPrintedIntegralTest p e A C) ∧\n    manjuSharmaInner σ τ < ⊤ ∧ ∃ D : manjuSharmaDerivations σ τ,\n      manjuSharmaOuterClass σ τ D ≠ 0\n",
+    "state": "preparing",
+    "target_digest": "bd0d799085e58b9fbeb23ab17d674c2488236ee7933fc6a47bed520d65d65a51"
+  },
+  "target_id": "proposition"
+}
