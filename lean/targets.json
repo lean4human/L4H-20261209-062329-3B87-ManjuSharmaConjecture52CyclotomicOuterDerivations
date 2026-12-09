@@ -9,5 +9,34 @@
   "harness_revision": "3c7feca4c5b3db77c2eb837228d8c3240ce17095",
   "repository": "lean4human/L4H-20261209-062329-3B87-ManjuSharmaConjecture52CyclotomicOuterDerivations",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $\\mathrm{Der}_{\\sigma,\\tau}$ be the $\\mathbb{Z}$-module of all $\\mathbb{Z}$-linear maps $D\\colon O\\to O$ satisfying\n$$D(xy)=D(x)\\tau(y)+\\sigma(x)D(y)\\qquad(x,y\\in O).$$\nLet $\\mathrm{Inn}_{\\sigma,\\tau}$ be its submodule of maps for which a single $\\gamma\\in O$ satisfies $D(x)=\\gamma\\tau(x)-\\sigma(x)\\gamma$ for all $x\\in O$. Write $[D]$ for the class of $D$ in $\\mathrm{Der}_{\\sigma,\\tau}/\\mathrm{Inn}_{\\sigma,\\tau}$.\n\nFor every choice satisfying the assumptions, let $A$ be the matrix of multiplication by $\\tau(\\zeta)-\\sigma(\\zeta)$ in the ordered integral basis $(1,\\zeta,\\ldots,\\zeta^{N-1})$, and for each $D\\in\\mathrm{Der}_{\\sigma,\\tau}$ let $C_D$ be the coordinate column of $D(\\zeta)$ in this basis. The conjecture asserts both of the following.\n\n1. For every $D\\in\\mathrm{Der}_{\\sigma,\\tau}$,\n   $$[D]\\ne 0\\quad\\Longleftrightarrow\\quad \\frac{1}{p^e}\\operatorname{Adj}(A)C_D\\notin\\mathbb{Z}^{N},$$\n   where $\\operatorname{Adj}(A)$ is the classical adjugate.\n2. $\\mathrm{Inn}_{\\sigma,\\tau}\\subsetneq\\mathrm{Der}_{\\sigma,\\tau}$. Equivalently, for every such pair of twists there exists $D\\in\\mathrm{Der}_{\\sigma,\\tau}$ with $[D]\\ne 0$.\n\nDecide whether this conjunction holds.",
+          "title": "Manju–Sharma Conjecture 5.2 on nonzero outer twisted derivations of cyclotomic integers",
+          "value": "The criterion aims to detect nonzero outer twisted derivations from the integral coordinates of their value on one primitive root. The existence assertion would guarantee a nonzero quotient class for every admissible pair of twists."
+        },
+        "zh": {
+          "statement": "令 $\\mathrm{Der}_{\\sigma,\\tau}$ 为所有满足下式的 $\\mathbb{Z}$-线性映射 $D\\colon O\\to O$ 组成的 $\\mathbb{Z}$-模。\n$$D(xy)=D(x)\\tau(y)+\\sigma(x)D(y)\\qquad(x,y\\in O).$$\n令 $\\mathrm{Inn}_{\\sigma,\\tau}$ 为其中的内扭导子子模，即存在同一个 $\\gamma\\in O$ 使所有 $x\\in O$ 都满足 $D(x)=\\gamma\\tau(x)-\\sigma(x)\\gamma$ 的映射所组成的子模。记 $[D]$ 为 $D$ 在商模 $\\mathrm{Der}_{\\sigma,\\tau}/\\mathrm{Inn}_{\\sigma,\\tau}$ 中的类。\n\n对每组满足假设的数据，令 $A$ 为乘以 $\\tau(\\zeta)-\\sigma(\\zeta)$ 在有序整基 $(1,\\zeta,\\ldots,\\zeta^{N-1})$ 下的矩阵。对每个 $D\\in\\mathrm{Der}_{\\sigma,\\tau}$，令 $C_D$ 为 $D(\\zeta)$ 在同一基下的坐标列向量。猜想同时断言以下两点。\n\n1. 对任意 $D\\in\\mathrm{Der}_{\\sigma,\\tau}$，\n   $$[D]\\ne 0\\quad\\Longleftrightarrow\\quad \\frac{1}{p^e}\\operatorname{Adj}(A)C_D\\notin\\mathbb{Z}^{N},$$\n   其中 $\\operatorname{Adj}(A)$ 为经典伴随矩阵。\n2. $\\mathrm{Inn}_{\\sigma,\\tau}\\subsetneq\\mathrm{Der}_{\\sigma,\\tau}$。等价地，对每对满足假设的自同态，存在 $D\\in\\mathrm{Der}_{\\sigma,\\tau}$ 使得 $[D]\\ne 0$。\n\n判断这两个断言的合取是否成立。",
+          "title": "Manju–Sharma 关于分圆整数环上非零外扭导子的猜想 5.2",
+          "value": "判据试图仅凭扭导子在一个本原单位根处取值的整坐标，判定其外导子类是否非零。存在性断言则要求每对满足假设的自同态都产生非零的外导子类。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Praveen Manju",
+          "Rajendra Kumar Sharma"
+        ],
+        "locator": "§5.2, Conjecture 5.2, p. 30 of arXiv:2412.03507v2 (9 April 2026). See also Definition 2.1 and Remark 2.6 (pp. 3–4), the setup and multiplication matrix in §4 (p. 12), and the hypotheses of Conjecture 4.3 (p. 20).",
+        "path": "README.md",
+        "prior_credit": "Manju and Sharma proposed the two assertions as Conjecture 5.2. The TrureTuring project formalized a refutation of the full conjunction in D5.S3.Arith.TwistedDerivations.ManjuSharmaConjectureFiveTwo.result at commit 837f9c718ae0607cf45876459311ba4677717d22, using its Conjecture 4.4 counterexample on the fourth cyclotomic integer ring. That example violates the implication from a nonzero outer class to nonintegrality and supplies a nonzero class for the same pair. The universal strict inclusion remains a separate claim.",
+        "revision": "68342ee65b478d5ed55119ceae97f11815f138cc",
+        "sha256": "d6af8699d2f26cdec2643f6508b7965eab117354c0795455e556f58a45f87bcd"
+      },
+      "state": "preparing",
+      "target_digest": "bd0d799085e58b9fbeb23ab17d674c2488236ee7933fc6a47bed520d65d65a51"
+    }
+  }
 }
