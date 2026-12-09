@@ -24,6 +24,30 @@
           "value": "判据试图仅凭扭导子在一个本原单位根处取值的整坐标，判定其外导子类是否非零。存在性断言则要求每对满足假设的自同态都产生非零的外导子类。"
         }
       },
+      "review": {
+        "boundary_cases": "At k=0 the order would be one and fails the standing bound. The domain includes p=2 and k=2, hence n=4. It also permits e=0 when p does not divide the exponent difference, for instance p=3 with u=1 and v=2. Reversing a pair preserves the tested property.",
+        "correspondence": {
+          "conclusion": "For every admissible pair the source asserts an all-derivation biconditional between a nonzero quotient class and nonintegrality of Adj(A)C/p^e, together with strict inclusion of the inners.",
+          "correspondence": "The power basis is the basis of ordered powers of the given primitive root. Reversing the twists exchanges the orientation of the exponent difference, preserves both modules and changes the adjugate only by a sign.",
+          "definitions": "The ring is the full integer ring of a rational cyclotomic field. Derivations are integer-linear with the law on all elements. The inner multipliers are integral and the outer class is taken in the quotient.",
+          "hypotheses": "The prime-power order has natural exponent k≠1 and is at least three. The twists are distinct with unit exponents and the positive exponent difference factors as p^e m with p∤m.",
+          "reviewer": "site-review-JWpj7wddrzTh0KgfLia2HBoe1cWzQASVp1Yqnmcgz9g",
+          "scope": "The target expresses both assertions of Conjecture 5.2. Conjecture 4.3 concerns the determinant, Conjecture 4.4 adds two innerness sufficiency clauses, and Conjecture 5.1 concerns the family 2^r p with odd p.",
+          "source_statement": "Praveen Manju and Rajendra Kumar Sharma, Twisted Derivations in Algebraic Number Fields, arXiv:2412.03507v2 (9 April 2026), Conjecture 5.2 in §5.2, p. 30, with Definition 2.1 and Remark 2.6 on pp. 3–4, §4 on p. 12 and Conjecture 4.3 on p. 20."
+        },
+        "dependencies": "Mathlib supplies the integral cyclotomic power basis, quotient map, integer multiplication matrix and classical adjugate. The target imports only Mathlib. The fixed TrureTuring refutation is used separately in the solution.",
+        "domains": "The size and exponent parameters are natural, the field has base ℚ, the ring is its full ring of integers, the twists are ℤ-algebra endomorphisms, and the printed matrix expression is interpreted over ℚ with a coordinatewise ℤ witness.",
+        "evidence": {
+          "audit_sha256": "5e45663078548e0f223fb800d5801143ea2d8b2d888ed6b704fdd37c224bb1ac",
+          "owner_pull_request": 1,
+          "proposal_sha256": "8fc8423fbef15b0726912e93ea159d1f90184482c881c07124f40f7222684a14"
+        },
+        "nonvacuity": "The required integral power basis exists by the cyclotomic power basis theorem. The fourth cyclotomic field with identity and conjugation supplies p=k=2, u=1, v=3 and e=m=1, entirely within the quantified domain.",
+        "preparer": "site-publication-68342ee65b478d5ed55119ceae97f11815f138cc",
+        "reviewer": "site-review-JWpj7wddrzTh0KgfLia2HBoe1cWzQASVp1Yqnmcgz9g",
+        "source_sha256": "d6af8699d2f26cdec2643f6508b7965eab117354c0795455e556f58a45f87bcd",
+        "target_digest": "bd0d799085e58b9fbeb23ab17d674c2488236ee7933fc6a47bed520d65d65a51"
+      },
       "source": {
         "authors": [
           "Praveen Manju",
@@ -35,7 +59,7 @@
         "revision": "68342ee65b478d5ed55119ceae97f11815f138cc",
         "sha256": "d6af8699d2f26cdec2643f6508b7965eab117354c0795455e556f58a45f87bcd"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "bd0d799085e58b9fbeb23ab17d674c2488236ee7933fc6a47bed520d65d65a51"
     }
   }
